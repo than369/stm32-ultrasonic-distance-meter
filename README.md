@@ -3,13 +3,13 @@
 A distance meter built on an **STM32F103C6 "Blue Pill"**. An **HC-SR04** ultrasonic sensor measures distance and a **16x2 LCD (I2C backpack)** shows it in centimetres. Simulated in Proteus first, then built on real hardware.
 
 ![Demo](images/demo.jpg)
-<!-- Replace with a photo or GIF of the working circuit -->
+
 
 ## Features
 - Distance measured in cm with the HC-SR04, timed by a hardware timer (TIM1, 1 µs tick)
 - 16x2 LCD driven over I2C (PCF8574 backpack), so only 2 data wires are needed
 - Programmed over UART with a USB-TTL (FT232) converter, using the STM32 built-in bootloader (no ST-Link)
-- Proteus simulation included
+- Initial Proteus simulation (parallel LCD version)
 
 ## Hardware
 | Part | Notes |
@@ -32,8 +32,10 @@ A distance meter built on an **STM32F103C6 "Blue Pill"**. An **HC-SR04** ultraso
 
 All grounds are shared. Power the board from its own USB cable.
 
-![Proteus simulation](images/proteus.png)
-<!-- Add your Proteus screenshot -->
+### Initial Proteus simulation
+This was my first simulation, with the LCD wired directly (4-bit parallel mode). The final hardware uses an I2C backpack (SDA on PB7, SCL on PB6), so the wiring table above is the one that matches the real circuit.
+
+![Initial Proteus simulation](images/proteus.png)
 
 ## How it works
 1. TIM1 is set to a 1 µs tick (prescaler 71 at 72 MHz).
